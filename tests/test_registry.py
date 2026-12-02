@@ -19,6 +19,22 @@ def test_capabilities_carry_parameter_schemas_with_record_references():
     assert folder_sample == {"type": "string", "format": "mfid", "x-crucible-record": "sample"}
 
 
+def test_parameter_schemas_avoid_keywords_the_api_refuses():
+    refused = {"pattern", "patternProperties", "if", "then", "else", "contains", "$anchor", "$id", "$dynamicRef"}
+
+    def keys(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                yield key
+                yield from keys(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from keys(value)
+
+    for capability in capabilities():
+        assert not refused & set(keys(capability["parameters_schema"])), capability["name"]
+
+
 def test_pipeline_without_its_extra_is_left_out(monkeypatch):
     real_import = builtins.__import__
 
