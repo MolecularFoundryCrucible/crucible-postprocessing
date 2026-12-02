@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
+First release: the `rga_analysis`, `carrier_segmentation` and `insitu_aggregation` pipelines for crucible-worker.
+
 ### Added
 
 - `capabilities()`, `get_pipeline()`, `RunContext` and `PipelineError`, the interface crucible-worker calls.
@@ -16,4 +20,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `carrier_segmentation` (extra `carrier`), ported from the carrier-segmentation consumer and cimseg.
 - `insitu_aggregation` (extra `insitu`), ported from the insitu-aggregation consumer.
 
-[Unreleased]: https://github.com/MolecularFoundryCrucible/crucible-postprocessing/commits/main
+[Unreleased]: https://github.com/MolecularFoundryCrucible/crucible-postprocessing/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/MolecularFoundryCrucible/crucible-postprocessing/releases/tag/v0.1.0
