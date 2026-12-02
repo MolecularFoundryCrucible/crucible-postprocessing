@@ -1,0 +1,17 @@
+# Agent and planning files stay out of the repository.
+/dev/
+/memory/
+.claude/
+CLAUDE.md
+
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
